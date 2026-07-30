@@ -739,6 +739,51 @@ button {
   color: var(--green-text);
 }
 
+/* ---- diagrams ---- */
+.diagram-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.diagram-card {
+  margin: 0;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 18px 18px 16px;
+  box-shadow: var(--shadow);
+}
+
+.diagram-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+}
+
+.diagram-canvas {
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+  padding: 10px;
+}
+
+.diagram-canvas svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.diagram-canvas svg text {
+  font-family: var(--font);
+}
+
+.diagram-caption {
+  font-size: 12px;
+  color: var(--text-2);
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
 /* ---- summary box ---- */
 .summary-box {
   margin-top: 18px;

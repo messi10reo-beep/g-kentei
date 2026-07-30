@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ChapterContent, Contrast, StudySection, Term } from "../types";
 import { highlightTerms } from "../highlight";
+import { getChapterDiagrams, type Diagram } from "../diagrams";
 import { Flashcards } from "./Flashcards";
 
 interface StudyProps {
@@ -132,6 +133,23 @@ function ContrastCard({ item }: { item: Contrast }): JSX.Element {
   );
 }
 
+function DiagramBlock({ diagrams }: { diagrams: readonly Diagram[] }): JSX.Element {
+  return (
+    <div className="rise" style={{ margin: "4px 0 26px" }}>
+      <div className="section-heading">図解で全体像をつかむ</div>
+      <div className="diagram-grid">
+        {diagrams.map((d) => (
+          <figure key={d.title} className="diagram-card">
+            <div className="diagram-title">{d.title}</div>
+            <div className="diagram-canvas">{d.svg}</div>
+            <figcaption className="diagram-caption">{d.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function Glossary({ terms }: { terms: readonly Term[] }): JSX.Element {
   const [mode, setMode] = useState<"list" | "cards">("list");
   return (
@@ -224,6 +242,7 @@ export function Study({
 }: StudyProps): JSX.Element {
   const { ratio, ref } = useReadProgress();
   const [peek, setPeek] = useState<Term | null>(null);
+  const diagrams = getChapterDiagrams(chapter.id);
   const readCount = chapter.sections.filter((s) =>
     readSections.includes(s.title),
   ).length;
@@ -241,6 +260,8 @@ export function Study({
       </header>
 
       <Toc sections={chapter.sections} readSections={readSections} />
+
+      {diagrams.length > 0 ? <DiagramBlock diagrams={diagrams} /> : null}
 
       {chapter.sections.map((section, i) => (
         <SectionCard
